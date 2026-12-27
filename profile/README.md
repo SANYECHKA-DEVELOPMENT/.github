@@ -12,6 +12,8 @@
 
 macOS, Windows and Linux, written in Rust. It all began with a birthday film for a cat, a laptop in a snowdrift and a pigeon on the space bar: [the whole story](https://github.com/SANYECHKA-PRODUCTION/mish-effects#team).
 
+**Want to make them with us?** [Join us](https://github.com/SANYECHKA-PRODUCTION/.github/blob/main/JOIN.md): Rust, design, testing, translations, films.
+
 ---
 
 <p align="center"><strong>Свободные программы для тех, у кого картинки двигаются.</strong><br>Открытый код, без учётных записей, без подписок и без слежки.</p>
@@ -23,3 +25,5 @@ macOS, Windows and Linux, written in Rust. It all began with a birthday film for
 | **MISH Pro** | монтаж | в планах |
 
 macOS, Windows и Linux, написано на Rust. Началось всё с ролика на день рождения кота, ноутбука в сугробе и голубя на пробеле: [вся история](https://github.com/SANYECHKA-PRODUCTION/mish-effects/blob/main/README.ru.md#команда).
+
+**Хочешь делать их с нами?** [Приходи](https://github.com/SANYECHKA-PRODUCTION/.github/blob/main/JOIN.md#как-к-нам-попасть): Rust, дизайн, тесты, переводы, ролики.
