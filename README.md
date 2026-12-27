@@ -1,4 +1,4 @@
-# The page of SANYECHKA PRODUCTION
+# The page of SANYECHKA DEVELOPMENT
 
 `profile/README.md` is what GitHub shows on the page of the group. `avatar.png` is its picture.
 

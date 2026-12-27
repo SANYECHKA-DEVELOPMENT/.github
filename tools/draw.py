@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""The mark and the banner of SANYECHKA PRODUCTION: a clapperboard with a bow, in the colours of MISH.
+"""The mark and the banner of SANYECHKA DEVELOPMENT: a window with code and a bow, in the colours of MISH.
 
     python3 draw.py <folder with the IBM Plex fonts> <folder of ttf.py> <where to>
 
@@ -27,17 +27,12 @@ def text(font, s, size, x, y, spacing=0.0):
     return " ".join(d), x - spacing
 
 
-def bar(x, y, w, h, r, name):
-    """A bar of the clapper with slanted stripes."""
-    step = w / 5
-    stripes = "".join(
-        f'<path d="M{x + step * i:.1f} {y + h}l{h * 0.75:.1f} {-h}h{step / 2:.1f}l{-h * 0.75:.1f} {h}z"/>'
-        for i in range(-1, 6)
-    )
+def window(x, y, w, h, top, r):
+    """A window of an editor: its bar with three buttons, and room for what is written."""
+    dots = "".join(f'<circle cx="{x + 34 + 32 * i}" cy="{y + top / 2:.1f}" r="9.5" fill="{DARK}"/>' for i in range(3))
     return (
-        f'<clipPath id="{name}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/></clipPath>'
-        f'<g clip-path="url(#{name})"><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{L}"/>'
-        f'<g fill="{DARK}">{stripes}</g></g>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{W}"/>'
+        f'<path d="M{x} {y + top}V{y + r}a{r} {r} 0 0 1 {r} {-r}H{x + w - r}a{r} {r} 0 0 1 {r} {r}V{y + top}Z" fill="{L}"/>{dots}'
     )
 
 
@@ -56,31 +51,35 @@ def bow(cx, cy, s, turn):
 
 bold = Font(f"{fonts}/IBMPlexSans-SemiBold.ttf")
 plain = Font(f"{fonts}/IBMPlexSans-Medium.ttf")
+code = Font(f"{fonts}/IBMPlexMono-Regular.ttf")
 
 
 def mark():
-    letter, end = text(bold, "S", 214, 0, 0)
-    letter, _ = text(bold, "S", 214, 256 - end / 2, 419)
+    """`{S}` in a window, with a bow on its corner."""
+    size, base = 196, 392
+    wide = text(code, "{", size, 0, 0)[1] * 0.8
+    _, s_end = text(bold, "S", size, 0, 0)
+    left = 256 - (wide * 2 + s_end) / 2
+    a, _ = text(code, "{", size, left - wide * 0.12, base)
+    b, _ = text(bold, "S", size, left + wide, base)
+    c, _ = text(code, "}", size, left + wide + s_end - wide * 0.12, base)
     return (
-        f'<rect x="92" y="246" width="328" height="200" rx="26" fill="{W}"/>'
-        f'<path d="{letter}" fill="{P}"/>'
-        + bar(92, 196, 328, 50, 12, "low")
-        + f'<g transform="rotate(-15 104 190)">{bar(92, 138, 328, 50, 12, "high")}</g>'
-        + f'<circle cx="112" cy="196" r="10" fill="{W}"/>'
-        + bow(372, 116, 0.72, 10)
+        window(84, 128, 344, 318, 66, 30)
+        + f'<g fill="{C}" stroke="{C}" stroke-width="7"><path d="{a}"/><path d="{c}"/></g><path d="{b}" fill="{P}"/>'
+        + bow(384, 128, 0.70, 10)
     )
 
 
 def write(name, w, h, body):
-    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="SANYECHKA PRODUCTION"><title>SANYECHKA PRODUCTION</title>{body}</svg>\n'
+    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="SANYECHKA DEVELOPMENT"><title>SANYECHKA DEVELOPMENT</title>{body}</svg>\n'
     open(f"{out}/{name}", "w").write(s)
 
 
 write("avatar.svg", 512, 512, f'<rect width="512" height="512" fill="{P}"/>{mark()}')
 
 big, a = text(bold, "SANYECHKA", 118, 404, 172, 3)
-low, b = text(plain, "PRODUCTION", 60, 408, 246, 14)
-note, _ = text(plain, "Санечка продакшн", 34, 408, 304, 0.5)
+low, b = text(plain, "DEVELOPMENT", 60, 408, 246, 12)
+note, _ = text(plain, "Санечка девелопмент", 34, 408, 304, 0.5)
 write(
     "banner.svg",
     1280,

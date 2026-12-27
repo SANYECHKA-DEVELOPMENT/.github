@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="SANYECHKA PRODUCTION" src="https://raw.githubusercontent.com/SANYECHKA-PRODUCTION/.github/main/profile/banner.png" width="720">
+  <img alt="SANYECHKA DEVELOPMENT" src="https://raw.githubusercontent.com/SANYECHKA-PRODUCTION/.github/main/profile/banner.png" width="720">
 </p>
 
 <p align="center"><strong>Free programs for people who make pictures move.</strong><br>Open source, no accounts, no subscriptions, no telemetry.</p>
