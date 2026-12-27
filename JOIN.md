@@ -22,17 +22,17 @@ sanyechkaproduction@protonmail.com
 7. Why us:
 ```
 
-**Who we look for:** people who write Rust or shaders, draw interfaces, speak one of the [fourteen languages](https://github.com/SANYECHKA-PRODUCTION/mish-effects#what-works-today) of the program, cut films for real, or simply break things and say how. Somebody with Linux and an AMD or Intel graphics card, or with After Effects, is worth gold.
+**Who we look for:** people who write Rust or shaders, draw interfaces, speak one of the [fourteen languages](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects#what-works-today) of the program, cut films for real, or simply break things and say how. Somebody with Linux and an AMD or Intel graphics card, or with After Effects, is worth gold.
 
 **How it goes:**
 
 1. You write, we answer. There are three of us, so it may take some days.
-2. You take a small task, and send it as a pull request. [CONTRIBUTING.md](https://github.com/SANYECHKA-PRODUCTION/mish-effects/blob/main/CONTRIBUTING.md) says how.
+2. You take a small task, and send it as a pull request. [CONTRIBUTING.md](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/blob/main/CONTRIBUTING.md) says how.
 3. A few of those later we know each other, and you get a branch of your own and a place in the group.
 
 **What to know first:** nobody here is paid, us included. What you make stays free for everybody under the GPL, and stays under your name in the history of the code. Do not send documents, passwords or your address: we never ask for them. We keep your letter to answer it, and delete it if you say so.
 
-You can also begin without a letter: take something from [Issues](https://github.com/SANYECHKA-PRODUCTION/mish-effects/issues) and send a pull request.
+You can also begin without a letter: take something from [Issues](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/issues) and send a pull request.
 
 # Как к нам попасть
 
@@ -56,14 +56,14 @@ sanyechkaproduction@protonmail.com
 7. Почему к нам:
 ```
 
-**Кого ищем:** тех, кто пишет на Rust или шейдеры, рисует интерфейсы, говорит на одном из [четырнадцати языков](https://github.com/SANYECHKA-PRODUCTION/mish-effects/blob/main/README.ru.md) программы, монтирует настоящие ролики или просто умеет всё ломать и рассказывать как. Человек с Linux и видеокартой AMD или Intel, а также с After Effects, у нас на вес золота.
+**Кого ищем:** тех, кто пишет на Rust или шейдеры, рисует интерфейсы, говорит на одном из [четырнадцати языков](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/blob/main/README.ru.md) программы, монтирует настоящие ролики или просто умеет всё ломать и рассказывать как. Человек с Linux и видеокартой AMD или Intel, а также с After Effects, у нас на вес золота.
 
 **Как это проходит:**
 
 1. Ты пишешь, мы отвечаем. Нас трое, так что может пройти несколько дней.
-2. Берёшь небольшую задачу и присылаешь pull request. Как, написано в [CONTRIBUTING.md](https://github.com/SANYECHKA-PRODUCTION/mish-effects/blob/main/CONTRIBUTING.md).
+2. Берёшь небольшую задачу и присылаешь pull request. Как, написано в [CONTRIBUTING.md](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/blob/main/CONTRIBUTING.md).
 3. Через несколько таких мы уже знакомы, и у тебя своя ветка и место в группе.
 
 **Что знать заранее:** денег здесь не платят никому, нам тоже. Всё, что ты сделаешь, останется свободным для всех под GPL и будет под твоим именем в истории кода. Документы, пароли и домашний адрес не присылай, мы их никогда не спрашиваем. Письмо храним, чтобы ответить, и удалим, если попросишь.
 
-Можно и без письма: возьми что-нибудь из [Issues](https://github.com/SANYECHKA-PRODUCTION/mish-effects/issues) и пришли pull request.
+Можно и без письма: возьми что-нибудь из [Issues](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/issues) и пришли pull request.
