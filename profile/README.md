@@ -6,7 +6,7 @@
 
 | | | |
 |---|---|---|
-| **[MISH Effects](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects)** | motion graphics and compositing | alpha, 0.1.0 is on its way |
+| **[MISH Effects](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects)** | motion graphics and compositing | [alpha 0.1.0](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/releases/tag/v0.1.0) |
 | **PhotoMISH** | pictures | planned |
 | **MISH Pro** | editing films | planned |
 
@@ -28,7 +28,7 @@ macOS, Windows and Linux, written in Rust. It all began with a birthday film for
 
 | | | |
 |---|---|---|
-| **[MISH Effects](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/blob/main/README.ru.md)** | моушн-дизайн и композитинг | альфа, скоро 0.1.0 |
+| **[MISH Effects](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/blob/main/README.ru.md)** | моушн-дизайн и композитинг | [альфа 0.1.0](https://github.com/SANYECHKA-DEVELOPMENT/mish-effects/releases/tag/v0.1.0) |
 | **PhotoMISH** | картинки | в планах |
 | **MISH Pro** | монтаж | в планах |
 
