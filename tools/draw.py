@@ -156,58 +156,78 @@ write(
     f'<g transform="translate(256 292) scale(1.62)">{sanyechka(True, False)}</g>',
 )
 
-# The banner: a scene of a visual novel. He says it as one who would never admit it.
-LONG = 14.0
-SAID = ["I-it's not like I made these programs for you!", "They're just... free. No accounts. B-baka."]
+# The banner: a scene of a visual novel. He says it as one who would never admit it, a page at a time.
+LONG = 28.0
+PAGES = [
+    ["I-it's not like I made these programs for you!", "They're just... free. No accounts. B-baka."],
+    ["And yes, I'm a boy. The bow stays on.", "Programming socks give +10 to Rust. It's science."],
+]
 
 
-def typed(line, y, start, end):
-    """A line that is written letter by letter, stays, and is gone before the next round."""
+def typed(line, y, start, end, gone, still):
+    """A line that is written letter by letter, stays, and is gone for the next page. Where nothing moves,
+    the first page alone is there: `still` says whether this line is of it."""
     d, ends = text(plain, line, 31, 84, y)
     shown = [round(e - 84 + 4) for e in ends]
     at = [start + (end - start) * (i + 1) / len(ends) for i in range(len(ends))]
     values = ";".join(str(v) for v in [0, *shown, 0])
-    times = ";".join(f"{t / LONG:.4f}" for t in [0, *at, 13.3])
-    name = f"said{round(y)}"
+    times = ";".join(f"{t / LONG:.4f}" for t in [0, *at, gone])
+    name = f"said{round(y)}at{round(start)}"
     return (
-        # Where nothing moves, all of it is there.
-        f'<clipPath id="{name}"><rect x="80" y="{y - 34}" width="{shown[-1]}" height="48">'
+        f'<clipPath id="{name}"><rect x="80" y="{y - 34}" width="{shown[-1] if still else 0}" height="48">'
         f'<animate attributeName="width" calcMode="discrete" values="{values}" keyTimes="{times}" dur="{LONG}s" repeatCount="indefinite"/></rect></clipPath>'
         f'<path d="{d}" fill="{W}" clip-path="url(#{name})"/>'
+    )
+
+
+def waits(spans):
+    """The small arrow that blinks while a page stays to be read."""
+    values, times = ["0"], [0.0]
+    for begin, end in spans:
+        t, on = begin, True
+        while t < end:
+            values.append("1" if on else "0")
+            times.append(t)
+            t, on = t + 0.55, not on
+        values.append("0")
+        times.append(end)
+    return (
+        f'<path d="M1180 382H1204L1192 398Z" fill="{L}"><animate attributeName="opacity" calcMode="discrete" '
+        f'values="{";".join(values)}" keyTimes="{";".join(f"{t / LONG:.4f}" for t in times)}" dur="{LONG}s" repeatCount="indefinite"/></path>'
     )
 
 
 title, _ = text(bold, "SANYECHKA", 104, 56, 138, 3)
 under, _ = text(plain, "DEVELOPMENT", 52, 60, 200, 10.5)
 small, _ = text(plain, "free programs · no accounts · no subscriptions", 24, 60, 244, 0.4)
-tag, tag_ends = text(bold, "Санечка", 28, 96, 299)
+tag, tag_ends = text(bold, "Sanyechka", 28, 96, 299)
+huff, _ = text(bold, "hmph!", 32, 0, 0, 1)
 vein = (
     f'<g transform="translate(962 78)"><g><animateTransform attributeName="transform" type="scale" values="1;1.25;1" dur=".9s" repeatCount="indefinite"/>'
     f'<path d="M-16 -6Q-6 -6 -6 -16M6 -16Q6 -6 16 -6M16 6Q6 6 6 16M-6 16Q-6 6 -16 6" fill="none" stroke="{C}" stroke-width="7" stroke-linecap="round"/></g></g>'
 )
 bob = '<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" repeatCount="indefinite"/>'
-more = (
-    f'<path d="M1180 382H1204L1192 398Z" fill="{L}"><animate attributeName="opacity" calcMode="discrete" '
-    f'values="0;1;0;1;0;1;0;1;0;1;0" keyTimes="0;.53;.57;.61;.65;.69;.73;.77;.81;.85;.89" dur="{LONG}s" repeatCount="indefinite"/></path>'
-)
 write(
     "banner.svg",
     1280,
     440,
-    "SANYECHKA DEVELOPMENT. Sanyechka says: I-it's not like I made these programs for you! They're just... free. No accounts. B-baka.",
+    "SANYECHKA DEVELOPMENT. Sanyechka says: " + " ".join(PAGES[0] + PAGES[1]),
     f'<clipPath id="frame"><rect width="1280" height="440" rx="28"/></clipPath><g clip-path="url(#frame)">'
     f'<rect width="1280" height="440" fill="{P}"/>{rays(1090, 180, True)}'
-    + star(884, 150, 13, 0)
+    + star(884, 168, 13, 0)
     + star(1236, 96, 10, 0.7)
-    + star(820, 60, 8, 1.4)
+    + star(778, 62, 8, 1.4)
     + f'<path d="{title}" fill="{W}"/><path d="{under}" fill="{L}"/><path d="{small}" fill="#9DB3AE"/>'
+    f'<path d="{huff}" fill="{C}" transform="translate(826 118) rotate(-11)"/>'
     f'<g transform="translate(1090 178)"><g>{bob}{sanyechka(False, True)}</g></g>{vein}'
     # What he says, in a box with his name on it, and the sign that he is a boy.
     f'<rect x="40" y="290" width="1200" height="124" rx="18" fill="{INK}" fill-opacity=".93" stroke="{L}" stroke-width="3"/>'
     f'<rect x="76" y="266" width="{round(tag_ends[-1] - 96 + 78)}" height="46" rx="12" fill="{C}" stroke="{INK}" stroke-width="4"/><path d="{tag}" fill="{INK}"/>'
     f'<g transform="translate({round(tag_ends[-1] + 20)} 293)" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-2" cy="2" r="8.5"/><path d="M4 -4L13 -13M5 -13H13V-5"/></g>'
-    + typed(SAID[0], 348, 0.6, 3.6)
-    + typed(SAID[1], 390, 4.3, 7.2)
-    + more
+    + typed(PAGES[0][0], 348, 0.6, 3.6, 13.3, True)
+    + typed(PAGES[0][1], 390, 4.3, 7.2, 13.3, True)
+    + typed(PAGES[1][0], 348, 14.6, 17.2, 27.3, False)
+    + typed(PAGES[1][1], 390, 17.9, 21.3, 27.3, False)
+    + waits([(7.5, 13.0), (21.6, 27.0)])
     + "</g>",
 )
