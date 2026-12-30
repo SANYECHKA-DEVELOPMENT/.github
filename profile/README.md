@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="SANYECHKA DEVELOPMENT. Sanyechka says: I-it's not like I made these programs for you! They're just... free. No accounts. B-baka. And yes, I'm a boy. The bow stays on. Programming socks give +10 to Rust. It's science." src="https://raw.githubusercontent.com/SANYECHKA-DEVELOPMENT/.github/main/profile/banner.svg?v=3" width="720">
+  <img alt="SANYECHKA DEVELOPMENT. Sanyechka says: I-it's not like I made these programs for you! They're just... free. No accounts. B-baka. And yes, I'm a boy. The bow stays on. Programming socks give +10 to Rust. It's science." src="https://raw.githubusercontent.com/SANYECHKA-DEVELOPMENT/.github/main/profile/banner.svg?v=4" width="720">
 </p>
 
 <p align="center"><strong>Free programs for people who make pictures move.</strong><br>Open source, no accounts, no subscriptions, no telemetry.</p>
