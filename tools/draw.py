@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""The mark and the banner of SANYECHKA DEVELOPMENT: a window with code and a bow, in the colours of MISH.
+"""The picture and the banner of SANYECHKA DEVELOPMENT: Sanyechka herself, as in a visual novel, in the colours of MISH.
 
     python3 draw.py <folder with the IBM Plex fonts> <folder of ttf.py> <where to>
 
@@ -13,79 +13,197 @@ sys.path.insert(0, tools)
 from ttf import Font, path as outline  # noqa: E402
 
 P, L, W, C = "#0E2A2B", "#E6FF5C", "#FFF6E5", "#FF7A66"  # petrol, lemon, warm white, coral
-DARK = "#08201F"
+INK, RAY, SEA = "#08201F", "#12393A", "#1F6F70"
+SKIN, SHADE, HAIR_DARK = "#FFE7D6", "#F7C9B4", "#E2574A"
+LINE = f'stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
+
+bold = Font(f"{fonts}/IBMPlexSans-SemiBold.ttf")
+plain = Font(f"{fonts}/IBMPlexSans-Medium.ttf")
 
 
 def text(font, s, size, x, y, spacing=0.0):
-    """The path of a line of letters, and where it ends. `y` is the line they stand on."""
+    """The path of a line of letters, and where each of them ends. `y` is the line they stand on."""
     k = size / font.upm
-    d = []
+    d, ends = [], []
     for ch in s:
         g = font.cmap[ord(ch)]
         d.append(outline(font.contours(g), x, y, k))
         x += font.advance(g) * k + spacing
-    return " ".join(d), x - spacing
+        ends.append(x - spacing)
+    return " ".join(d), ends
 
 
-def window(x, y, w, h, top, r):
-    """A window of an editor: its bar with three buttons, and room for what is written."""
-    dots = "".join(f'<circle cx="{x + 34 + 32 * i}" cy="{y + top / 2:.1f}" r="9.5" fill="{DARK}"/>' for i in range(3))
-    return (
-        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{W}"/>'
-        f'<path d="M{x} {y + top}V{y + r}a{r} {r} 0 0 1 {r} {-r}H{x + w - r}a{r} {r} 0 0 1 {r} {r}V{y + top}Z" fill="{L}"/>{dots}'
-    )
-
-
-def bow(cx, cy, s, turn):
+def bow(cx, cy, s, turn, fill):
     loop = "M0 0C-18 -62 -112 -78 -118 -34C-122 0 -122 8 -118 38C-112 80 -18 62 0 0Z"
     fold = "M-20 -4C-44 -18 -66 -22 -84 -20M-20 8C-44 20 -66 24 -84 24"
     tail = "M-6 10C-22 52 -34 78 -62 104L-22 100L-10 128C8 88 12 50 8 10Z"
     side = lambda flip: (
-        f'<g transform="scale({flip} 1)"><path d="{tail}" fill="{C}" stroke="{P}" stroke-width="10" stroke-linejoin="round"/>'
-        f'<path d="{loop}" fill="{C}" stroke="{P}" stroke-width="10" stroke-linejoin="round"/>'
-        f'<path d="{fold}" fill="none" stroke="{P}" stroke-width="8" stroke-linecap="round"/></g>'
+        f'<g transform="scale({flip} 1)"><path d="{tail}" fill="{fill}" stroke="{INK}" stroke-width="11" stroke-linejoin="round"/>'
+        f'<path d="{loop}" fill="{fill}" stroke="{INK}" stroke-width="11" stroke-linejoin="round"/>'
+        f'<path d="{fold}" fill="none" stroke="{INK}" stroke-width="8" stroke-linecap="round"/></g>'
     )
-    knot = f'<rect x="-27" y="-27" width="54" height="56" rx="18" fill="{C}" stroke="{P}" stroke-width="10"/>'
+    knot = f'<rect x="-27" y="-27" width="54" height="56" rx="18" fill="{fill}" stroke="{INK}" stroke-width="11"/>'
     return f'<g transform="translate({cx} {cy}) rotate({turn}) scale({s})">{side(1)}{side(-1)}{knot}</g>'
 
 
-bold = Font(f"{fonts}/IBMPlexSans-SemiBold.ttf")
-plain = Font(f"{fonts}/IBMPlexSans-Medium.ttf")
-code = Font(f"{fonts}/IBMPlexMono-Regular.ttf")
-
-
-def mark():
-    """`{S}` in a window, with a bow on its corner."""
-    size, base = 196, 392
-    wide = text(code, "{", size, 0, 0)[1] * 0.8
-    _, s_end = text(bold, "S", size, 0, 0)
-    left = 256 - (wide * 2 + s_end) / 2
-    a, _ = text(code, "{", size, left - wide * 0.12, base)
-    b, _ = text(bold, "S", size, left + wide, base)
-    c, _ = text(code, "}", size, left + wide + s_end - wide * 0.12, base)
+def eye(cx, cy, smug, look, moves):
+    """One large eye around its middle. `look` is how far it looks aside."""
+    blink = (
+        '<animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 .08;1 1;1 1" '
+        'keyTimes="0;.44;.47;.5;1" dur="4.6s" repeatCount="indefinite"/>'
+        if moves
+        else ""
+    )
+    lid = (
+        f'<path d="M-32 -36H32V-3L-32 3Z" fill="{SKIN}"/><path d="M-27 3L27 -3" fill="none" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
+        if smug
+        else f'<path d="M-27 -8C-19 -31 19 -31 27 -8" fill="none" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>'
+    )
     return (
-        window(84, 128, 344, 318, 66, 30)
-        + f'<g fill="{C}" stroke="{C}" stroke-width="7"><path d="{a}"/><path d="{c}"/></g><path d="{b}" fill="{P}"/>'
-        + bow(384, 128, 0.70, 10)
+        f'<g transform="translate({cx} {cy})"><g>{blink}'
+        f'<ellipse rx="23" ry="27" fill="#FFFFFF"/>'
+        f'<ellipse cx="{look}" cy="3" rx="18" ry="23" fill="{SEA}"/>'
+        f'<ellipse cx="{look}" cy="13" rx="13" ry="12" fill="{L}"/>'
+        f'<ellipse cx="{look}" cy="3" rx="8" ry="12" fill="{INK}"/>'
+        f'<circle cx="{look - 8}" cy="-9" r="7" fill="#FFFFFF"/><circle cx="{look + 8}" cy="13" r="3.5" fill="#FFFFFF"/>'
+        f"{lid}</g></g>"
     )
 
 
-def write(name, w, h, body):
-    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="SANYECHKA DEVELOPMENT"><title>SANYECHKA DEVELOPMENT</title>{body}</svg>\n'
+def girl(smug, moves):
+    """Sanyechka from the shoulders up, around the middle of her head, which is about 200 wide."""
+    look = 0 if smug else -5
+    wag = (
+        '<animateTransform attributeName="transform" type="rotate" values="-7 0 -112;9 0 -112;-7 0 -112" dur="2.4s" repeatCount="indefinite"/>'
+        if moves
+        else ""
+    )
+    brows = (
+        "M-60 -30C-50 -38 -34 -38 -22 -32M22 -40C34 -48 50 -46 60 -38"
+        if smug
+        else "M-60 -38L-24 -26M60 -38L24 -26"
+    )
+    mouth = (
+        f'<path d="M-17 56Q-9 69 0 58Q9 69 17 56" fill="none" {LINE}/><path d="M6 62L10 71L14 61Z" fill="#FFFFFF" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+        if smug
+        else f'<path d="M-11 63Q-5 56 0 62Q6 69 12 61" fill="none" {LINE}/>'
+    )
+    cheek = lambda x: (
+        f'<ellipse cx="{x}" cy="47" rx="19" ry="10" fill="{C}" opacity=".5"/>'
+        f'<path d="M{x - 9} 52L{x - 4} 42M{x - 1} 52L{x + 4} 42M{x + 7} 52L{x + 12} 42" fill="none" stroke="{HAIR_DARK}" stroke-width="3" stroke-linecap="round"/>'
+    )
+    return (
+        # The hair behind, the neck, the blouse with its collar.
+        f'<path d="M-118 -10C-124 -96 -60 -132 0 -132C60 -132 124 -96 118 -10C122 60 128 120 112 168L84 132L70 172L40 120H-40L-70 172L-84 132L-112 168C-128 120 -122 60 -118 -10Z" fill="{HAIR_DARK}" {LINE}/>'
+        f'<path d="M-22 84V124H22V84Z" fill="{SHADE}" {LINE}/>'
+        f'<path d="M-116 240C-112 156 -62 124 -24 116L0 142L24 116C62 124 112 156 116 240Z" fill="{W}" {LINE}/>'
+        f'<path d="M-24 116L-68 134L-30 182L0 142L30 182L68 134L24 116L0 142Z" fill="{SEA}" {LINE}/>'
+        f'<path d="M0 142L-17 182L0 172L17 182Z" fill="{L}" {LINE}/>'
+        # The face.
+        f'<path d="M-92 4C-92 62 -44 104 0 106C44 104 92 62 92 4C92 -66 44 -98 0 -98C-44 -98 -92 -66 -92 4Z" fill="{SKIN}" {LINE}/>'
+        + cheek(-56)
+        + cheek(50)
+        + eye(-40, 18, smug, look, moves)
+        + eye(40, 18, smug, look, moves)
+        + mouth
+        # The hair in front: a fringe, a lock at each side, and one that will not lie down.
+        + f'<path d="M-100 -44C-110 30 -106 92 -88 132L-70 92C-78 56 -76 8 -66 -40Z" fill="{C}" {LINE}/>'
+        f'<path d="M100 -44C110 30 106 92 88 132L70 92C78 56 76 8 66 -40Z" fill="{C}" {LINE}/>'
+        f'<path d="M-98 10C-104 -70 -50 -112 0 -112C50 -112 104 -70 98 10C92 -6 84 -24 76 -36L64 -4L44 -42L26 -8L4 -46L-18 -8L-38 -42L-58 -4L-74 -36C-84 -24 -92 -6 -98 10Z" fill="{C}" {LINE}/>'
+        f'<path d="{brows}" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+        f'<g>{wag}<path d="M-4 -110C-12 -150 20 -172 44 -152C22 -152 12 -138 12 -110Z" fill="{C}" {LINE}/></g>'
+        + bow(74, -100, 0.4, 16, L)
+    )
+
+
+def rays(cx, cy, turn):
+    """Light from behind, as when something is told with much feeling."""
+    n, far = 18, 1700
+    d = []
+    for i in range(n):
+        a, b = 2 * math.pi * i / n, 2 * math.pi * (i + 0.5) / n
+        d.append(f"M{cx} {cy}L{cx + far * math.cos(a):.0f} {cy + far * math.sin(a):.0f}L{cx + far * math.cos(b):.0f} {cy + far * math.sin(b):.0f}Z")
+    # A turn by one ray looks the same as none, so it goes round without a seam.
+    go = (
+        f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="{360 / n} {cx} {cy}" dur="9s" repeatCount="indefinite"/>'
+        if turn
+        else ""
+    )
+    return f'<g>{go}<path d="{" ".join(d)}" fill="{RAY}"/></g>'
+
+
+def star(x, y, r, begin):
+    twinkle = f'<animate attributeName="opacity" values=".15;1;.15" dur="2.2s" begin="{begin}s" repeatCount="indefinite"/>'
+    k = r * 0.24
+    return f'<path d="M{x} {y - r}L{x + k} {y - k}L{x + r} {y}L{x + k} {y + k}L{x} {y + r}L{x - k} {y + k}L{x - r} {y}L{x - k} {y - k}Z" fill="{L}">{twinkle}</path>'
+
+
+def write(name, w, h, label, body):
+    s = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img" aria-label="{label}"><title>{label}</title>{body}</svg>\n'
     open(f"{out}/{name}", "w").write(s)
 
 
-write("avatar.svg", 512, 512, f'<rect width="512" height="512" fill="{P}"/>{mark()}')
+# The picture of the group: her face, pleased with herself. Nothing moves in it.
+write(
+    "avatar.svg",
+    512,
+    512,
+    "SANYECHKA DEVELOPMENT",
+    f'<rect width="512" height="512" fill="{P}"/>{rays(256, 300, False)}'
+    f'<g transform="translate(256 292) scale(1.62)">{girl(True, False)}</g>',
+)
 
-big, a = text(bold, "SANYECHKA", 118, 404, 172, 3)
-low, b = text(plain, "DEVELOPMENT", 60, 408, 246, 12)
-note, _ = text(plain, "Санечка девелопмент", 34, 408, 304, 0.5)
+# The banner: a scene of a visual novel. She says it as one who would never admit it.
+LONG = 14.0
+SAID = ["I-it's not like I made these programs for you!", "They're just... free. No accounts. B-baka."]
+
+
+def typed(line, y, start, end):
+    """A line that is written letter by letter, stays, and is gone before the next round."""
+    d, ends = text(plain, line, 31, 84, y)
+    shown = [round(e - 84 + 4) for e in ends]
+    at = [start + (end - start) * (i + 1) / len(ends) for i in range(len(ends))]
+    values = ";".join(str(v) for v in [0, *shown, 0])
+    times = ";".join(f"{t / LONG:.4f}" for t in [0, *at, 13.3])
+    name = f"said{round(y)}"
+    return (
+        # Where nothing moves, all of it is there.
+        f'<clipPath id="{name}"><rect x="80" y="{y - 34}" width="{shown[-1]}" height="48">'
+        f'<animate attributeName="width" calcMode="discrete" values="{values}" keyTimes="{times}" dur="{LONG}s" repeatCount="indefinite"/></rect></clipPath>'
+        f'<path d="{d}" fill="{W}" clip-path="url(#{name})"/>'
+    )
+
+
+title, _ = text(bold, "SANYECHKA", 104, 56, 138, 3)
+under, _ = text(plain, "DEVELOPMENT", 52, 60, 200, 10.5)
+small, _ = text(plain, "free programs · no accounts · no subscriptions", 24, 60, 244, 0.4)
+tag, tag_ends = text(bold, "Санечка", 28, 96, 299)
+vein = (
+    f'<g transform="translate(962 78)"><g><animateTransform attributeName="transform" type="scale" values="1;1.25;1" dur=".9s" repeatCount="indefinite"/>'
+    f'<path d="M-16 -6Q-6 -6 -6 -16M6 -16Q6 -6 16 -6M16 6Q6 6 6 16M-6 16Q-6 6 -16 6" fill="none" stroke="{C}" stroke-width="7" stroke-linecap="round"/></g></g>'
+)
+bob = '<animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="3.2s" repeatCount="indefinite"/>'
+more = (
+    f'<path d="M1180 382H1204L1192 398Z" fill="{L}"><animate attributeName="opacity" calcMode="discrete" '
+    f'values="0;1;0;1;0;1;0;1;0;1;0" keyTimes="0;.53;.57;.61;.65;.69;.73;.77;.81;.85;.89" dur="{LONG}s" repeatCount="indefinite"/></path>'
+)
 write(
     "banner.svg",
     1280,
-    360,
-    f'<rect width="1280" height="360" rx="28" fill="{P}"/>'
-    f'<svg x="40" y="10" width="340" height="340" viewBox="0 0 512 512">{mark()}</svg>'
-    f'<path d="{big}" fill="{W}"/><path d="{low}" fill="{L}"/><path d="{note}" fill="#9DB3AE"/>',
+    440,
+    "SANYECHKA DEVELOPMENT. Sanyechka says: I-it's not like I made these programs for you! They're just... free. No accounts. B-baka.",
+    f'<clipPath id="frame"><rect width="1280" height="440" rx="28"/></clipPath><g clip-path="url(#frame)">'
+    f'<rect width="1280" height="440" fill="{P}"/>{rays(1090, 180, True)}'
+    + star(884, 150, 13, 0)
+    + star(1236, 96, 10, 0.7)
+    + star(820, 60, 8, 1.4)
+    + f'<path d="{title}" fill="{W}"/><path d="{under}" fill="{L}"/><path d="{small}" fill="#9DB3AE"/>'
+    f'<g transform="translate(1090 178)"><g>{bob}{girl(False, True)}</g></g>{vein}'
+    # What she says, in a box with her name on it.
+    f'<rect x="40" y="290" width="1200" height="124" rx="18" fill="{INK}" fill-opacity=".93" stroke="{L}" stroke-width="3"/>'
+    f'<rect x="76" y="266" width="{round(tag_ends[-1] - 96 + 40)}" height="46" rx="12" fill="{C}" stroke="{INK}" stroke-width="4"/><path d="{tag}" fill="{INK}"/>'
+    + typed(SAID[0], 348, 0.6, 3.6)
+    + typed(SAID[1], 390, 4.3, 7.2)
+    + more
+    + "</g>",
 )
-print(round(a), round(b))

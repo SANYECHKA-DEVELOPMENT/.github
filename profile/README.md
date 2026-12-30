@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="SANYECHKA DEVELOPMENT" src="https://raw.githubusercontent.com/SANYECHKA-DEVELOPMENT/.github/main/profile/banner.png" width="720">
+  <img alt="SANYECHKA DEVELOPMENT. Sanyechka says: I-it's not like I made these programs for you! They're just... free. No accounts. B-baka." src="https://raw.githubusercontent.com/SANYECHKA-DEVELOPMENT/.github/main/profile/banner.svg" width="720">
 </p>
 
 <p align="center"><strong>Free programs for people who make pictures move.</strong><br>Open source, no accounts, no subscriptions, no telemetry.</p>
