@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""The picture and the banner of SANYECHKA DEVELOPMENT: Sanyechka herself, as in a visual novel, in the colours of MISH.
+"""The picture and the banner of SANYECHKA DEVELOPMENT: Sanyechka himself, as in a visual novel, in the colours of MISH.
 
     python3 draw.py <folder with the IBM Plex fonts> <folder of ttf.py> <where to>
 
@@ -14,7 +14,7 @@ from ttf import Font, path as outline  # noqa: E402
 
 P, L, W, C = "#0E2A2B", "#E6FF5C", "#FFF6E5", "#FF7A66"  # petrol, lemon, warm white, coral
 INK, RAY, SEA = "#08201F", "#12393A", "#1F6F70"
-SKIN, SHADE, HAIR_DARK = "#FFE7D6", "#F7C9B4", "#E2574A"
+SKIN, SHADE, HAIR_DARK, HOOD = "#FFE7D6", "#F7C9B4", "#E2574A", "#E7DCC6"
 LINE = f'stroke="{INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"'
 
 bold = Font(f"{fonts}/IBMPlexSans-SemiBold.ttf")
@@ -70,8 +70,9 @@ def eye(cx, cy, smug, look, moves):
     )
 
 
-def girl(smug, moves):
-    """Sanyechka from the shoulders up, around the middle of her head, which is about 200 wide."""
+def sanyechka(smug, moves):
+    """Sanyechka from the shoulders up, around the middle of his head, which is about 200 wide. A boy who
+    likes bows: hair to the chin, a hoodie that is too large, a band around the neck."""
     look = 0 if smug else -5
     wag = (
         '<animateTransform attributeName="transform" type="rotate" values="-7 0 -112;9 0 -112;-7 0 -112" dur="2.4s" repeatCount="indefinite"/>'
@@ -93,12 +94,14 @@ def girl(smug, moves):
         f'<path d="M{x - 9} 52L{x - 4} 42M{x - 1} 52L{x + 4} 42M{x + 7} 52L{x + 12} 42" fill="none" stroke="{HAIR_DARK}" stroke-width="3" stroke-linecap="round"/>'
     )
     return (
-        # The hair behind, the neck, the blouse with its collar.
-        f'<path d="M-118 -10C-124 -96 -60 -132 0 -132C60 -132 124 -96 118 -10C122 60 128 120 112 168L84 132L70 172L40 120H-40L-70 172L-84 132L-112 168C-128 120 -122 60 -118 -10Z" fill="{HAIR_DARK}" {LINE}/>'
-        f'<path d="M-22 84V124H22V84Z" fill="{SHADE}" {LINE}/>'
-        f'<path d="M-116 240C-112 156 -62 124 -24 116L0 142L24 116C62 124 112 156 116 240Z" fill="{W}" {LINE}/>'
-        f'<path d="M-24 116L-68 134L-30 182L0 142L30 182L68 134L24 116L0 142Z" fill="{SEA}" {LINE}/>'
-        f'<path d="M0 142L-17 182L0 172L17 182Z" fill="{L}" {LINE}/>'
+        # The hair behind, cut at the chin; the hood, the neck with its band, the hoodie and its strings.
+        f'<path d="M-118 -10C-124 -96 -60 -132 0 -132C60 -132 124 -96 118 -10C121 30 119 62 106 98L90 72L76 106L54 76H-54L-76 106L-90 72L-106 98C-119 62 -121 30 -118 -10Z" fill="{HAIR_DARK}" {LINE}/>'
+        f'<path d="M-84 168C-96 122 -58 98 0 98C58 98 96 122 84 168C50 140 -50 140 -84 168Z" fill="{HOOD}" {LINE}/>'
+        f'<path d="M-22 84V126H22V84Z" fill="{SHADE}" {LINE}/>'
+        f'<path d="M-22 100H22V112H-22Z" fill="{INK}" {LINE}/><circle cy="116" r="6.5" fill="{L}" stroke="{INK}" stroke-width="4"/>'
+        f'<path d="M-124 232C-120 166 -72 132 -30 124C-14 142 14 142 30 124C72 132 120 166 124 232Z" fill="{W}" {LINE}/>'
+        f'<path d="M-14 140C-18 160 -18 176 -15 194M14 140C18 160 18 176 15 194" fill="none" stroke="{C}" stroke-width="6" stroke-linecap="round"/>'
+        f'<circle cx="-15" cy="198" r="6" fill="{C}" stroke="{INK}" stroke-width="4"/><circle cx="15" cy="198" r="6" fill="{C}" stroke="{INK}" stroke-width="4"/>'
         # The face.
         f'<path d="M-92 4C-92 62 -44 104 0 106C44 104 92 62 92 4C92 -66 44 -98 0 -98C-44 -98 -92 -66 -92 4Z" fill="{SKIN}" {LINE}/>'
         + cheek(-56)
@@ -107,8 +110,8 @@ def girl(smug, moves):
         + eye(40, 18, smug, look, moves)
         + mouth
         # The hair in front: a fringe, a lock at each side, and one that will not lie down.
-        + f'<path d="M-100 -44C-110 30 -106 92 -88 132L-70 92C-78 56 -76 8 -66 -40Z" fill="{C}" {LINE}/>'
-        f'<path d="M100 -44C110 30 106 92 88 132L70 92C78 56 76 8 66 -40Z" fill="{C}" {LINE}/>'
+        + f'<path d="M-100 -44C-110 14 -108 58 -96 96L-74 70C-80 44 -76 8 -66 -40Z" fill="{C}" {LINE}/>'
+        f'<path d="M100 -44C110 14 108 58 96 96L74 70C80 44 76 8 66 -40Z" fill="{C}" {LINE}/>'
         f'<path d="M-98 10C-104 -70 -50 -112 0 -112C50 -112 104 -70 98 10C92 -6 84 -24 76 -36L64 -4L44 -42L26 -8L4 -46L-18 -8L-38 -42L-58 -4L-74 -36C-84 -24 -92 -6 -98 10Z" fill="{C}" {LINE}/>'
         f'<path d="{brows}" fill="none" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
         f'<g>{wag}<path d="M-4 -110C-12 -150 20 -172 44 -152C22 -152 12 -138 12 -110Z" fill="{C}" {LINE}/></g>'
@@ -143,17 +146,17 @@ def write(name, w, h, label, body):
     open(f"{out}/{name}", "w").write(s)
 
 
-# The picture of the group: her face, pleased with herself. Nothing moves in it.
+# The picture of the group: his face, pleased with himself. Nothing moves in it.
 write(
     "avatar.svg",
     512,
     512,
     "SANYECHKA DEVELOPMENT",
     f'<rect width="512" height="512" fill="{P}"/>{rays(256, 300, False)}'
-    f'<g transform="translate(256 292) scale(1.62)">{girl(True, False)}</g>',
+    f'<g transform="translate(256 292) scale(1.62)">{sanyechka(True, False)}</g>',
 )
 
-# The banner: a scene of a visual novel. She says it as one who would never admit it.
+# The banner: a scene of a visual novel. He says it as one who would never admit it.
 LONG = 14.0
 SAID = ["I-it's not like I made these programs for you!", "They're just... free. No accounts. B-baka."]
 
@@ -198,10 +201,11 @@ write(
     + star(1236, 96, 10, 0.7)
     + star(820, 60, 8, 1.4)
     + f'<path d="{title}" fill="{W}"/><path d="{under}" fill="{L}"/><path d="{small}" fill="#9DB3AE"/>'
-    f'<g transform="translate(1090 178)"><g>{bob}{girl(False, True)}</g></g>{vein}'
-    # What she says, in a box with her name on it.
+    f'<g transform="translate(1090 178)"><g>{bob}{sanyechka(False, True)}</g></g>{vein}'
+    # What he says, in a box with his name on it, and the sign that he is a boy.
     f'<rect x="40" y="290" width="1200" height="124" rx="18" fill="{INK}" fill-opacity=".93" stroke="{L}" stroke-width="3"/>'
-    f'<rect x="76" y="266" width="{round(tag_ends[-1] - 96 + 40)}" height="46" rx="12" fill="{C}" stroke="{INK}" stroke-width="4"/><path d="{tag}" fill="{INK}"/>'
+    f'<rect x="76" y="266" width="{round(tag_ends[-1] - 96 + 78)}" height="46" rx="12" fill="{C}" stroke="{INK}" stroke-width="4"/><path d="{tag}" fill="{INK}"/>'
+    f'<g transform="translate({round(tag_ends[-1] + 20)} 293)" fill="none" stroke="{INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="-2" cy="2" r="8.5"/><path d="M4 -4L13 -13M5 -13H13V-5"/></g>'
     + typed(SAID[0], 348, 0.6, 3.6)
     + typed(SAID[1], 390, 4.3, 7.2)
     + more

@@ -2,7 +2,7 @@
 
 `profile/README.md` is what GitHub shows on the page of the group. `avatar.png` is its picture.
 
-The picture and the banner show Sanyechka in a scene of a visual novel; the banner moves. Both are drawn by `tools/draw.py` with letters from IBM Plex Sans (SIL OFL 1.1), as curves:
+The picture and the banner show Sanyechka, a boy who likes bows, in a scene of a visual novel; the banner moves. Both are drawn by `tools/draw.py` with letters from IBM Plex Sans (SIL OFL 1.1), as curves:
 
 ```sh
 python3 tools/draw.py <folder with the IBM Plex fonts> tools profile
